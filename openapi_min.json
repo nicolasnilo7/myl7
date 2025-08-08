@@ -1,0 +1,149 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "TCG Game API",
+    "version": "1.0.0",
+    "description": "API m\u00ednima para servicios esenciales del juego."
+  },
+  "servers": [
+    {
+      "url": "https://api.tcg.example"
+    }
+  ],
+  "paths": {
+    "/auth/steam": {
+      "post": {
+        "summary": "Login con Steam (OAuth)",
+        "responses": {
+          "200": {
+            "description": "Token de sesi\u00f3n"
+          }
+        }
+      }
+    },
+    "/cards": {
+      "get": {
+        "summary": "Listar cartas",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lista de cartas"
+          }
+        }
+      }
+    },
+    "/deck": {
+      "post": {
+        "summary": "Guardar mazo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Deck"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Mazo guardado/validado"
+          }
+        }
+      }
+    },
+    "/matchmaking/join": {
+      "post": {
+        "summary": "Entrar a cola de matchmaking",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Colocado en cola"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Card": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "cost": {
+            "type": "integer"
+          },
+          "attack": {
+            "type": "integer"
+          },
+          "defense": {
+            "type": "integer"
+          },
+          "text": {
+            "type": "string"
+          },
+          "rarity": {
+            "type": "string"
+          },
+          "art_path": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ]
+      },
+      "Deck": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "user_id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "cards": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 50,
+            "maxItems": 50
+          }
+        },
+        "required": [
+          "user_id",
+          "cards"
+        ]
+      }
+    }
+  }
+}
